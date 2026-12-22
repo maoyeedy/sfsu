@@ -1,9 +1,25 @@
 //! Terminal background detection for picking an appropriate syntax theme.
+//!
+//! Strategy: ask the terminal directly with an OSC color query
+//! (terminal-colorsaurus; works in Windows Terminal 1.22+ and all major unix
+//! terminals), then fall back to the console palette, then default to dark.
+
+use std::io::IsTerminal;
 
 /// Returns `true` if the terminal background is light, `false` if dark.
 /// Falls back to `false` (dark) when detection is not possible.
 #[must_use]
 pub fn is_light_background() -> bool {
+    // Only query when both ends are a terminal: the query writes escape
+    // sequences to stdout and reads the answer from stdin.
+    if std::io::stdout().is_terminal() && std::io::stdin().is_terminal() {
+        if let Ok(mode) =
+            terminal_colorsaurus::theme_mode(terminal_colorsaurus::QueryOptions::default())
+        {
+            return matches!(mode, terminal_colorsaurus::ThemeMode::Light);
+        }
+    }
+
     #[cfg(windows)]
     {
         windows_background_luminance().is_some_and(|l| l > 128.0)
