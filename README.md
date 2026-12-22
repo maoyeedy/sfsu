@@ -86,13 +86,12 @@ Benchmarks have been moved to [the wiki](https://github.com/winpax/sfsu/wiki/Ben
 
 - [Rust](https://www.rust-lang.org/tools/install) as per [rust-toolchain.toml](rust-toolchain.toml)
   - Prerequisites for the msvc toolchain are also required. This generally means you will need to install Visual Studio.
-- [mise-en-place](https://mise.jdx.dev/)
 - [Powershell](https://github.com/PowerShell/PowerShell)
 
 ### Build instructions
 
-- Run `mise i` to ensure all tools are set up
-- Run `mise b` to build the project
+- Run `just setup apply` once after cloning (submodules, upstream mirrors)
+- Run `just build` to build; `just install` installs to `~/.local/bin`
 
 ## Long Term Goals
 
