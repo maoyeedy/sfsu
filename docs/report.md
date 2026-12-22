@@ -220,15 +220,23 @@ still merge cleanly. Commits: `fa18b45d` (restructure), `9e55ce5f` (trims),
   restructure, clean merge after; `cat.rs` keeps its hook conflict by
   design.
 
-### Not done (needs sign-off)
+### Follow-up debloat (second pass, approved)
 
-- Deleting upstream non-.rs files: `comparison/`, `mise.toml`,
-  `mise.unix.toml`, `mise.windows.toml`, `deny.toml`, `CHANGELOG.md`,
-  `tests/fixtures/`; `benches/` contains .rs so it is excluded by the
-  upstream-.rs constraint. `sfsu-icon-concepts.pdf` is untracked loose
-  content (no merge impact); per repo-farm rules loose content moves to
-  OneDrive rather than being deleted.
-- Pre-existing loose ends from the cat session still open: debug-build
-  `./logs` litter (cleanup_logs reads a different dir in debug), tokio
-  `current_thread`, lazy log-file creation, early-exit bucket search in
-  `cat`.
+- Commit `92078453`: deleted `comparison/`, `mise.toml`, `mise.unix.toml`,
+  `mise.windows.toml`, `deny.toml`, `CHANGELOG.md`; README build
+  instructions now point at `just` (same pattern as `716981f7`). None were
+  referenced by code, build scripts or recipes; `cargo build` and the
+  imagemagick fixture test still pass.
+- `tests/fixtures/` was KEPT after all: `src/hash/formats/rdf.rs:73`
+  `include_str!`s the imagemagick RDF in a `#[cfg(test)]` test that passes
+  on this base. Upstream's topic branches delete it together with that test.
+- Merge cost (measured with `git merge-tree`): modify/delete conflict on
+  `CHANGELOG.md` when merging `upstream/next`, plus `deny.toml`/`mise*` for
+  `uninstall`, `unified-searching`, `backup-command`; `trunk` unaffected;
+  zero .rs conflicts everywhere.
+- Still open: `sfsu-icon-concepts.pdf` (untracked loose content; per
+  repo-farm rules it moves to OneDrive rather than deletion - left in
+  place), `benches/` (contains .rs, excluded by the upstream-.rs
+  constraint), and the pre-existing cat-session loose ends (debug `./logs`
+  litter, tokio `current_thread`, lazy log-file creation, early-exit bucket
+  search in `cat`).
