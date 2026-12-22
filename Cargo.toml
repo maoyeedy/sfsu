@@ -133,10 +133,6 @@ shadow-rs = "2.0"
 strum = { version = "0.28", features = ["derive"] }
 sxd-document = { version = "0.3", optional = true }
 sxd-xpath = { version = "0.4", optional = true }
-syntect = { version = "5.3", default-features = false, features = [
-	"parsing",
-	"regex-fancy",
-] }
 terminal-colorsaurus = "1"
 themes = { version = "*", path = "crates/themes" }
 thiserror = "2.0"

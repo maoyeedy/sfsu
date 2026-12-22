@@ -2,11 +2,6 @@ use std::{fs::File, io::Read, sync::atomic::Ordering};
 
 use crate::{contexts::ScoopContext, packages::reference::package};
 use clap::Parser;
-use syntect::{
-    easy::HighlightLines,
-    highlighting::Style,
-    util::{LinesWithEndings, as_24_bit_terminal_escaped},
-};
 
 use crate::{COLOR_ENABLED, abandon, output::theme};
 
@@ -44,25 +39,17 @@ impl super::Command for Args {
         };
 
         if COLOR_ENABLED.load(Ordering::Relaxed) {
-            let ts = themes::load_themes()?;
             let theme_name = self
                 .theme
                 .as_deref()
                 .unwrap_or_else(|| theme::default_theme_name());
-            let theme = ts
-                .themes
-                .get(theme_name)
-                .ok_or_else(|| anyhow::anyhow!("Theme '{theme_name}' not found. Available: {:?}", ts.themes.keys().collect::<Vec<_>>()))?;
 
-            let ps = themes::load_syntaxes()?;
-            let syntax = ps.find_syntax_by_extension("json").unwrap();
+            // Single tokenizer pass over static, build-time-derived palettes;
+            // no syntect deserialization or regex compilation at runtime.
+            let highlighted = themes::highlight_json(&manifest_content, theme_name)
+                .map_err(|err| anyhow::anyhow!("{err}"))?;
 
-            let mut highlighter = HighlightLines::new(syntax, theme);
-
-            for line in LinesWithEndings::from(&manifest_content) {
-                let ranges: Vec<(Style, &str)> = highlighter.highlight_line(line, &ps).unwrap();
-                print!("{}", as_24_bit_terminal_escaped(&ranges[..], false));
-            }
+            print!("{highlighted}");
 
             // Clear the formatting
             println!("\x1b[0m");

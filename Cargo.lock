@@ -4898,7 +4898,6 @@ dependencies = [
  "strum",
  "sxd-document",
  "sxd-xpath",
- "syntect",
  "terminal-colorsaurus",
  "themes",
  "thiserror 2.0.21",
@@ -5390,7 +5389,6 @@ dependencies = [
 name = "themes"
 version = "0.1.0"
 dependencies = [
- "bincode",
  "syntect",
 ]
 
