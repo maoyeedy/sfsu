@@ -171,3 +171,64 @@ diff against the same base is 26 files, +1473/-663; the non-.rs remainder is
 fork plumbing (justfile, scripts/setup.ps1, upstream/repos.txt, docs) and the
 upstream forge-file deletions (.github, AGENTS.md, CONTRIBUTING.md,
 CODE_OF_CONDUCT.md).
+
+## Debloat pass (slopless-pr)
+
+Request: aggressive debloat pass per `~/.claude/skills/slopless-pr`, no PR
+(local-only fork; upstream bans AI agents), reshaped so upstream .rs updates
+still merge cleanly. Commits: `fa18b45d` (restructure), `9e55ce5f` (trims),
+`0a72e55e` (tooling), plus docs.
+
+### What changed
+
+- All fork .rs logic moved into the new fork-owned crate
+  `crates/cat-highlight` (tokenizer, build.rs palette derivation,
+  `highlight_json`, OSC 11 detection as `detect`); it reads upstream's
+  `crates/themes/assets` in place and watches them plus `src/tokenizer.rs`
+  via `cargo:rerun-if-changed`.
+- `crates/themes/{Cargo.toml,build.rs,src/lib.rs}` and `src/output.rs`
+  restored byte-identical to upstream `fd505a1e`.
+- Debloat trims: dropped the unreferenced `gix-object` dependency and the
+  unused `beta` feature flag (both still present on upstream/next, so expect
+  a trivial Cargo.toml conflict when merging it).
+- New read-only `just upstream-check` recipe: fetches upstream, reports
+  per-branch ahead/behind and upstream-changed .rs files overlapping the
+  fork's .rs changes; exit 2 on drift.
+
+### Merge surface, before vs after (vs upstream fd505a1e, .rs only)
+
+| Metric | Before (e161bec8) | After (this pass) |
+| --- | --- | --- |
+| Upstream-owned .rs files modified | 4 (+446/-54) | 1 (`cat.rs`, +17/-15) |
+| Fork-added .rs files (never conflict) | 2 | 4 (`crates/cat-highlight/*`) |
+| Total .rs diff | 6 files, +1137/-54 | 5 files, +1169/-15 |
+
+### Verification
+
+- Generated `palettes.rs` byte-identical before/after the move; all 11
+  crate unit tests pass in the new location.
+- Pre/post binaries produce identical per-character colors under a pywinpty
+  fake terminal: 6 packages x dark/light auto-detection, 4 explicit themes,
+  and vs the old syntect binary; timing unchanged (218.1ms vs 217.7ms min,
+  winpty overhead dominates).
+- Workspace tests: only the pre-existing `quork-proc` `sized_string`
+  doc-test fails (also fails on the clean tree).
+- Trial merges (`git merge-tree`, working tree untouched): vs
+  `upstream/next` conflicts only in `Cargo.toml`/`Cargo.lock` (zero .rs);
+  vs `upstream/trunk` fully clean. Simulated upstream edits to
+  `crates/themes/src/lib.rs` and `src/output.rs`: conflict before the
+  restructure, clean merge after; `cat.rs` keeps its hook conflict by
+  design.
+
+### Not done (needs sign-off)
+
+- Deleting upstream non-.rs files: `comparison/`, `mise.toml`,
+  `mise.unix.toml`, `mise.windows.toml`, `deny.toml`, `CHANGELOG.md`,
+  `tests/fixtures/`; `benches/` contains .rs so it is excluded by the
+  upstream-.rs constraint. `sfsu-icon-concepts.pdf` is untracked loose
+  content (no merge impact); per repo-farm rules loose content moves to
+  OneDrive rather than being deleted.
+- Pre-existing loose ends from the cat session still open: debug-build
+  `./logs` litter (cleanup_logs reads a different dir in debug), tokio
+  `current_thread`, lazy log-file creation, early-exit bucket search in
+  `cat`.
