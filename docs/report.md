@@ -149,3 +149,25 @@ Terminal feels instant.
   `compare.py` / `verify_detection.py` (pywinpty fake terminal),
   `diffcheck.rs` (corpus diff), `probe*.ps1` (real WT probes). Temp is
   ephemeral; the methods above are sufficient to rebuild them.
+
+## Fork diff vs origin (.rs only)
+
+Measured at `e161bec8` (before the debloat pass) against `origin/trunk`
+(`fd505a1e`, which is also the merge-base). `origin/fix/cat-theme-detection`
+was deleted on the remote, so the local branch has no upstream tracking ref.
+
+| File | + | - |
+| --- | --- | --- |
+| `crates/themes/src/tokenizer.rs` | 607 | 0 |
+| `crates/themes/src/lib.rs` | 268 | 10 |
+| `crates/themes/build.rs` | 160 | 28 |
+| `src/output/theme.rs` | 84 | 0 |
+| `src/commands/app/cat.rs` | 17 | 16 |
+| `src/output.rs` | 1 | 0 |
+| Total | 1137 | 54 |
+
+6 files changed, 1137 insertions(+), 54 deletions(-), net +1083. The full-tree
+diff against the same base is 26 files, +1473/-663; the non-.rs remainder is
+fork plumbing (justfile, scripts/setup.ps1, upstream/repos.txt, docs) and the
+upstream forge-file deletions (.github, AGENTS.md, CONTRIBUTING.md,
+CODE_OF_CONDUCT.md).
