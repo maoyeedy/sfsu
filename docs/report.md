@@ -234,9 +234,27 @@ still merge cleanly. Commits: `fa18b45d` (restructure), `9e55ce5f` (trims),
   `CHANGELOG.md` when merging `upstream/next`, plus `deny.toml`/`mise*` for
   `uninstall`, `unified-searching`, `backup-command`; `trunk` unaffected;
   zero .rs conflicts everywhere.
-- Still open: `sfsu-icon-concepts.pdf` (untracked loose content; per
-  repo-farm rules it moves to OneDrive rather than deletion - left in
-  place), `benches/` (contains .rs, excluded by the upstream-.rs
-  constraint), and the pre-existing cat-session loose ends (debug `./logs`
-  litter, tokio `current_thread`, lazy log-file creation, early-exit bucket
-  search in `cat`).
+### Third debloat pass (approved)
+
+- Commit `74af3674`: deleted `benches/` entirely (3 criterion benches,
+  `commands.ps1`, `.gitignore`) with the three `[[bench]]` blocks and the
+  `criterion` dev-dep; pruned the redundant `anyhow`/`rayon`/`tokio`
+  dev-dep lines (`url` kept for `--no-default-features` test runs,
+  `rstest` kept - used by src tests); added `exclude = ["crates/themes"]`
+  to root `[workspace]` so the pristine unused themes crate no longer
+  compiles under `--workspace` (files stay byte-identical and mergeable;
+  `cat-highlight` still reads `../themes/assets` from disk); cleared
+  `logs/` (106 untracked gitignored logs). `sfsu-icon-concepts.pdf`
+  deleted per instruction (untracked, no commit).
+- Accepted merge cost: modify/delete conflicts on bench files when
+  merging `uninstall`/`unified-searching`/`backup-command` (upstream
+  itself deletes/churns these benches there); `Cargo.toml` already
+  conflicts wholesale on those merges.
+- Verified: `cargo build` passes; `cargo test --workspace` passes with
+  only the pre-existing `quork-proc` `sized_string` doc-test failure;
+  `cargo pkgid -p themes` no longer resolves; lock drops criterion and
+  themes (193 lines).
+- Still open: the pre-existing cat-session loose ends (tokio
+  `current_thread`, lazy log-file creation, early-exit bucket search in
+  `cat`; the `./logs` litter source remains - `cleanup_logs` reads a
+  different dir in debug builds - though the directory was cleared).
