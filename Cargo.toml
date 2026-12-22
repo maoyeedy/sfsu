@@ -1,5 +1,6 @@
 [workspace]
 members = ["crates/*"]
+exclude = ["crates/themes"]
 
 [package]
 authors = ["Juliette Cordor <me@cordor.dev>"]
@@ -10,18 +11,6 @@ name = "sfsu"
 publish = true
 repository = "https://github.com/winpax/sfsu"
 version = "1.18.3"
-
-[[bench]]
-harness = false
-name = "url_parsing"
-
-[[bench]]
-harness = false
-name = "hashing"
-
-[[bench]]
-harness = false
-name = "bucket"
 
 [profile.release]
 codegen-units = 1
@@ -147,15 +136,7 @@ windows-version = "0.101"
 winreg = "0.56"
 
 [dev-dependencies]
-anyhow = "1.0"
-criterion = { version = "0.8", features = ["async_tokio", "html_reports"] }
-rayon = "1.10"
 rstest = "0.29"
-tokio = { version = "1.37", features = [
-	"macros",
-	"process",
-	"rt-multi-thread",
-] }
 url = "2.5"
 
 [build-dependencies]
