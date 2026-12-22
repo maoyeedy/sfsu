@@ -1,14 +1,11 @@
 # sfsu - personal fork
 
 - Local-only fork of winpax/sfsu: never push, publish, or open PRs from this tree. Upstream maintainers ban AI agents (no-agents.md), which is why this fork exists.
+- `upstream/` holds read-only reference mirrors cloned by `just setup apply` from `upstream/repos.txt`; diff against them, never edit or commit inside them.
 
 ## Tasks
 
-Tasks run through `just` (`just --list`).
-
-- `just build` - debug build to `target/debug/sfsu.exe`; use while iterating
-- `just install` - debug build installed to `~/.local/bin/sfsu.exe`
-- `just install-release` - release build installed to `~/.local/bin/sfsu.exe`; slow, see Pitfalls
+Tasks run through `just` (`just --list`). After a fresh clone, run `just setup apply` (submodules, upstream mirrors) before the first build.
 
 ## Pitfalls
 
