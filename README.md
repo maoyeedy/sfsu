@@ -82,21 +82,14 @@ Benchmarks have been moved to [the wiki](https://github.com/winpax/sfsu/wiki/Ben
 
 ## Building yourself
 
-### Initial setup
-
-Before you get started make sure you
-
-- Read the [Contributing Guide](CONTRIBUTING.md)
-- Read the [Code of Conduct](CODE_OF_CONDUCT.md)
-
-#### Prerequisites
+### Prerequisites
 
 - [Rust](https://www.rust-lang.org/tools/install) as per [rust-toolchain.toml](rust-toolchain.toml)
   - Prerequisites for the msvc toolchain are also required. This generally means you will need to install Visual Studio.
 - [mise-en-place](https://mise.jdx.dev/)
 - [Powershell](https://github.com/PowerShell/PowerShell)
 
-#### Build instructions
+### Build instructions
 
 - Run `mise i` to ensure all tools are set up
 - Run `mise b` to build the project
