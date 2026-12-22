@@ -3,7 +3,8 @@ use std::{fs::File, io::Read, sync::atomic::Ordering};
 use crate::{contexts::ScoopContext, packages::reference::package};
 use clap::Parser;
 
-use crate::{COLOR_ENABLED, abandon, output::theme};
+use crate::{COLOR_ENABLED, abandon};
+use cat_highlight::{default_theme_name, highlight_json};
 
 #[derive(Debug, Clone, Parser)]
 /// Show content of specified manifest
@@ -42,11 +43,11 @@ impl super::Command for Args {
             let theme_name = self
                 .theme
                 .as_deref()
-                .unwrap_or_else(|| theme::default_theme_name());
+                .unwrap_or_else(|| default_theme_name());
 
             // Single tokenizer pass over static, build-time-derived palettes;
             // no syntect deserialization or regex compilation at runtime.
-            let highlighted = themes::highlight_json(&manifest_content, theme_name)
+            let highlighted = highlight_json(&manifest_content, theme_name)
                 .map_err(|err| anyhow::anyhow!("{err}"))?;
 
             print!("{highlighted}");

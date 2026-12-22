@@ -61,6 +61,7 @@ async_vt3 = { version = "0.8", git = "https://github.com/winpax/vt3.git" }
 base64 = { version = "0.23", optional = true }
 blake3 = { version = "1.8", features = ["rayon"] }
 bytes = "1.10"
+cat-highlight = { version = "*", path = "crates/cat-highlight" }
 cfg-if = "1.0"
 chrono = { version = "0.4", features = [
 	"clock",
@@ -133,8 +134,6 @@ shadow-rs = "2.0"
 strum = { version = "0.28", features = ["derive"] }
 sxd-document = { version = "0.3", optional = true }
 sxd-xpath = { version = "0.4", optional = true }
-terminal-colorsaurus = "1"
-themes = { version = "*", path = "crates/themes" }
 thiserror = "2.0"
 tokio = { version = "1.54", features = ["full"] }
 tokio-util = { version = "0.7", features = ["codec"], optional = true }
@@ -143,7 +142,6 @@ urlencoding = { version = "2.1", optional = true }
 which = "8.0"
 windows = { version = "0.101", features = [
 	"Win32_Storage_FileSystem",
-	"Win32_System_Console",
 	"Win32_System_Diagnostics_ToolHelp",
 	"Win32_UI_Shell",
 ] }

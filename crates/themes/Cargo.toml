@@ -3,9 +3,12 @@ edition = "2024"
 name = "themes"
 version = "0.1.0"
 
-# Runtime is dependency-free: palettes are generated at build time (see
-# build.rs) and highlighting is a single tokenizer pass.
 [dependencies]
+bincode = { version = "1", default-features = false }
+syntect = { version = "5.3", default-features = false, features = [
+	"regex-fancy",
+	"parsing",
+] }
 
 [build-dependencies]
 syntect = { version = "5.3", default-features = false, features = [

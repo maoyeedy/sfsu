@@ -411,6 +411,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "cat-highlight"
+version = "0.1.0"
+dependencies = [
+ "syntect",
+ "terminal-colorsaurus",
+ "windows 0.101.0",
+]
+
+[[package]]
 name = "cc"
 version = "1.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4846,6 +4855,7 @@ dependencies = [
  "base64 0.23.1",
  "blake3",
  "bytes",
+ "cat-highlight",
  "cfg-if",
  "chrono",
  "clap",
@@ -4898,8 +4908,6 @@ dependencies = [
  "strum",
  "sxd-document",
  "sxd-xpath",
- "terminal-colorsaurus",
- "themes",
  "thiserror 2.0.21",
  "tokio",
  "tokio-util",
@@ -5389,6 +5397,7 @@ dependencies = [
 name = "themes"
 version = "0.1.0"
 dependencies = [
+ "bincode",
  "syntect",
 ]
 
