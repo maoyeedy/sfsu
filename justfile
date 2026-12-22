@@ -14,6 +14,10 @@ default:
 setup *args:
     $a = @($args | Select-Object -Skip 1); & "{{ justfile_directory() }}/scripts/setup.ps1" @a; exit $LASTEXITCODE
 
+# Fetch upstream and report drift + .rs merge overlap; exit 2 when upstream is ahead
+upstream-check:
+    & "{{ justfile_directory() }}/scripts/upstream-check.ps1"; exit $LASTEXITCODE
+
 # Debug build for iteration -> target/debug/sfsu.exe
 build:
     cargo build; if ($LASTEXITCODE) { exit $LASTEXITCODE }
