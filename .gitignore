@@ -15,3 +15,7 @@ logs/
 
 # Profiling information
 flamegraph.svg
+
+# Upstream reference mirrors cloned by just setup (manifest: upstream/repos.txt)
+/upstream/*
+!/upstream/repos.txt

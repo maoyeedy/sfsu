@@ -1,5 +1,5 @@
 # Personal fork of winpax/sfsu - local use only, not for publishing.
-# Recipes run in pwsh on Windows; bodies are inline, no scripts dir.
+# Recipes run in pwsh on Windows; multi-step bodies live in scripts/<recipe-name>.ps1.
 
 set quiet
 set shell := ["pwsh", "-NoLogo", "-NoProfile", "-CommandWithArgs"]
@@ -8,6 +8,11 @@ set shell := ["pwsh", "-NoLogo", "-NoProfile", "-CommandWithArgs"]
 [private]
 default:
     just --list
+
+# Clone missing upstream mirrors and init submodules; no arg = dry run, apply = do it
+[positional-arguments]
+setup *args:
+    $a = @($args | Select-Object -Skip 1); & "{{ justfile_directory() }}/scripts/setup.ps1" @a; exit $LASTEXITCODE
 
 # Debug build for iteration -> target/debug/sfsu.exe
 build:

@@ -1,0 +1,4 @@
+# Clone manifest. Format: <dir> <origin>
+# just setup apply clones what is missing into upstream/. Dirs are gitignored -- each is its own repo.
+# Read-only reference mirrors, for diffing against upstream and pulling its changes.
+winpax-sfsu    https://github.com/winpax/sfsu.git
