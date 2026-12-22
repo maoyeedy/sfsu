@@ -34,7 +34,6 @@ strip = "none"
 
 [features]
 # TODO: remove feature flags as they are unused
-beta = []
 contexts = []
 default = ["download", "contexts", "manifest-hashes"]
 download = []
@@ -85,7 +84,6 @@ dunce = "1.0"
 futures = "0.3"
 git2 = "0.21"
 gix = { version = "0.91", features = ["blocking-http-transport-reqwest-rust-tls"] }
-gix-object = "0.67"
 globset = { version = "0.4.22", features = ["simd-accel"] }
 hashbrown = "0.17"
 human-panic = "2.0"

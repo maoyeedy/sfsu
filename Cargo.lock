@@ -4873,7 +4873,6 @@ dependencies = [
  "futures",
  "git2 0.21.0",
  "gix",
- "gix-object",
  "globset",
  "hashbrown 0.17.2",
  "heck",
